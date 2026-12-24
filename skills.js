@@ -1,0 +1,16 @@
+// a web of skills and projects you can pull around
+(()=>{const cv=$('#web'),c=cv.getContext('2d'),G=JSON.parse($('#graph').textContent);let W,H,D,vis=false,hov=null,drag=null,mx=0,my=0,heat=1;
+const n=[...G.p.map((t,i)=>({t,p:1,i})),...G.s.map(([t,l])=>({t,l}))],e=[];n.forEach((s,i)=>s.l?.forEach(p=>e.push([i,p])));
+const size=()=>{D=Math.min(2,devicePixelRatio||1);const w=cv.clientWidth,h=cv.clientHeight;cv.width=w*D;cv.height=h*D;if(!W)n.forEach((a,i)=>{const k=i*2.4;a.x=w/2+Math.cos(k)*w*(a.p?.24:.36);a.y=h/2+Math.sin(k)*h*(a.p?.24:.38);a.vx=a.vy=0});W=w;H=h;heat=1};size();addEventListener('resize',size);
+const sm=()=>W<620,fs=a=>a.p?(sm()?14:20):(sm()?12.5:15.5);
+const hw=a=>{c.font=`${a.p?800:600} ${fs(a)}px ${a.p?'Anybody':'Instrument'}`;return c.measureText(a.t).width/2+(sm()?7:12)};
+const sim=()=>{n.forEach(a=>{a.w=a.w||hw(a);a.h=fs(a)*.95});for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){const a=n[i],b=n[j];let dx=b.x-a.x,dy=b.y-a.y;const d2=dx*dx+dy*dy+40,f=(a.p&&b.p?90000:a.p||b.p?9000:12000)*(sm()?.22:1)/d2*heat,d=Math.sqrt(d2);a.vx-=dx/d*f;a.vy-=dy/d*f;b.vx+=dx/d*f;b.vy+=dy/d*f;const ox=a.w+b.w+6-Math.abs(dx),oy=a.h+b.h+6-Math.abs(dy);if(ox>0&&oy>0){if(ox<oy){const s=Math.sign(dx||1)*ox*.3;a.x-=s;b.x+=s}else{const s=Math.sign(dy||1)*oy*.3;a.y-=s;b.y+=s}}}
+ e.forEach(([i,j])=>{const a=n[i],b=n[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-(sm()?70:130))*.02*heat;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f});
+ n.forEach(a=>{a.vx+=(W/2-a.x)*(sm()?.002:.0011)*heat;a.vy+=(H/2-a.y)*(sm()?.002:.006)*heat;if(a===drag){a.x=mx;a.y=my;a.vx=a.vy=0}else{a.vx*=.8;a.vy*=.8;a.x+=a.vx;a.y+=a.vy}a.x=clamp(a.x,a.w+4,W-a.w-4);a.y=clamp(a.y,a.h+6,H-a.h-6)});heat=Math.max(drag?.6:.0,heat*.992)};
+const linked=a=>!hov||a===hov||e.some(([i,j])=>(n[i]===a&&n[j]===hov)||(n[j]===a&&n[i]===hov));
+function draw(now){if(vis)requestAnimationFrame(draw);if(heat>.02||drag)sim();c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
+ e.forEach(([i,j],k)=>{const a=n[i],b=n[j],on=hov&&(a===hov||b===hov);c.strokeStyle=on?'#fff':hov?'#ffffff14':'#ffffff3d';c.lineWidth=on?2.4:1.2;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();if(!calm&&(on||!hov)){const u=(now/2600+k*.17)%1;c.fillStyle='#ff6a78';c.fillRect(a.x+(b.x-a.x)*u-2,a.y+(b.y-a.y)*u-2,4,4)}});
+ n.forEach(a=>{const ok=linked(a),w=a.w||hw(a),h=fs(a)*.95;c.globalAlpha=ok?1:.22;c.fillStyle=a.p?'#cf2437':a===hov?'#fff':'#dfe7f0';c.fillRect(a.x-w,a.y-h,w*2,h*2);c.fillStyle=a.p?'#fff':'#14264f';c.font=`${a.p?800:600} ${fs(a)}px ${a.p?'Anybody':'Instrument'}`;c.textAlign='center';c.textBaseline='middle';c.fillText(a.t,a.x,a.y+1);c.globalAlpha=1})}
+const at=ev=>{const r=cv.getBoundingClientRect();mx=ev.clientX-r.left;my=ev.clientY-r.top;return n.findLast(a=>Math.abs(a.x-mx)<a.w+3&&Math.abs(a.y-my)<fs(a)+3)||null};
+cv.onpointermove=ev=>{const a=at(ev);if(!drag){hov=a;cv.style.cursor=a?'grab':'default'}};cv.onpointerdown=ev=>{drag=hov=at(ev);if(drag&&ev.pointerType==='mouse')cv.setPointerCapture(ev.pointerId);heat=Math.max(heat,.6)};cv.onpointerup=cv.onpointercancel=()=>drag=null;cv.onpointerleave=()=>{if(!drag)hov=null};
+document.fonts.ready.then(()=>{n.forEach(a=>a.w=hw(a));for(let i=0;i<260;i++)sim();heat=.25;new IntersectionObserver(([x])=>{const w=vis;vis=x.isIntersecting;if(vis&&!w)requestAnimationFrame(draw)}).observe(cv)})})();
