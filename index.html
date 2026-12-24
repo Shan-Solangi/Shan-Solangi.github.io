@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shan Ali, AI developer</title>
-<meta name="description" content="AI/ML developer building chatbots that answer from your documents, smart search, computer vision and full-stack web apps. Open to freelance projects.">
+<meta name="description" content="AI/ML developer building chatbots that answer from your documents, smart search, web apps and Java desktop software. Open to freelance projects.">
 <meta property="og:title" content="Shan Ali, AI developer">
-<meta property="og:description" content="AI chatbots, smart search, computer vision and full-stack web apps. Projects from $70.">
+<meta property="og:description" content="AI chatbots, smart search, web apps and Java desktop software. Projects from $70.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shan-solangi.github.io/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffd21f'/><path d='M8 9h16v11H15l-5 4v-4H8z' fill='%2316130a'/></svg>">
@@ -67,7 +67,7 @@ h1{font-size:clamp(38px,5.2vw,64px);line-height:1.02;font-weight:800;letter-spac
 <section id="hero"><div class="wrap">
 <div>
 <h1>AI that answers from your own documents</h1>
-<p class="lead">I'm Shan, an AI/ML developer. I build chatbots, smart search, computer vision and web apps for small businesses and startups.</p>
+<p class="lead">I'm Shan, an AI/ML developer. I build chatbots, smart search, web apps and desktop software for small businesses and startups.</p>
 <div class="acts"><a class="btn fill" href="#contact">Tell me about your project</a><a class="btn ghost" href="#work">See my work</a></div>
 </div>
 <div>
@@ -114,8 +114,9 @@ h1{font-size:clamp(38px,5.2vw,64px);line-height:1.02;font-weight:800;letter-spac
 <p class="sub">Every project here has public code on GitHub.</p>
 <div class="lead-work">
 <img src="dashboard.webp" width="1200" height="697" alt="Dashboard of the Smart Inventory app with stock totals, a revenue chart and recent stock activity">
-<div><h3>Smart Inventory with an AI assistant</h3>
-<p>A desktop app for stock, barcodes, sales and invoices. You can ask it "what is low on stock?" or tell it to record a sale, and it asks you to confirm first. Built with my hackathon team and covered by 36 automated tests.</p>
+<div><h3>Smart Inventory, a Java desktop app</h3>
+<p>Manages stock, barcodes, sales and invoices, and works offline. The built-in AI assistant answers "what is low on stock?" and can record a sale after you confirm. Built with my hackathon team and covered by 36 automated tests.</p>
+<p>I can build similar software for a clinic, school, pharmacy, restaurant or office.</p>
 <a class="go" href="https://github.com/Shan-Solangi/SHS-Inventory-IEEE-Hackathon">View Smart Inventory code</a></div>
 </div>
 <div class="rows" id="rows"></div>
@@ -185,8 +186,10 @@ const services=[
 ["AI chatbots",80,"A chatbot that answers customers or staff from your PDFs, FAQs and website text.",[["Starter: one source, simple chat page",80],["Business: more files, follow-up questions, your branding",180],["Complete: website widget, admin upload, deployment",350]]],
 ["AI search and integration",90,"Search that understands meaning, or an AI feature added to the app you already have.",[["Starter: one AI feature or API connection",90],["Business: smart search over your data",200],["Complete: full integration with testing",380]]],
 ["Machine learning and vision",70,"Predictions from your spreadsheets, or models that recognise what's in an image.",[["Starter: data cleaning and one model",70],["Business: tuned model with a report",150],["Complete: model with API and Docker",300]]],
-["Full-stack web apps",100,"Dashboards, booking tools and internal apps with logins and a database.",[["Starter: landing page or simple tool",100],["Business: app with login and database",240],["Complete: multi-role app, deployed",450]]]];
-$("svc").innerHTML=services.map(([n,p,d,t])=>`<article class="svc"><h3>${n}</h3><div class="from"><span>from</span> $${p}</div><p>${d}</p><ul>${t.map(([a,b])=>`<li><span>${a}</span><b>$${b}</b></li>`).join("")}</ul></article>`).join("");
+["Full-stack web apps",100,"Dashboards, booking tools and internal apps with logins and a database.",[["Starter: landing page or simple tool",100],["Business: app with login and database",240],["Complete: multi-role app, deployed",450]]],
+["Desktop software in Java",90,"Offline Windows software for shops, clinics, schools or offices, made around how you work.",[["Starter: single-purpose tool with a database",90],["Business: records, search, reports and logins",220],["Complete: invoices, barcodes, roles and AI assistant",420]]],
+["Hourly help",18,"For bug fixes, small changes or a second opinion on code you already have.",[["Fix a bug or error","$18 an hour"],["Add a small feature","$18 an hour"],["Review your code or plan","$18 an hour"]]]];
+$("svc").innerHTML=services.map(([n,p,d,t])=>`<article class="svc"><h3>${n}</h3><div class="from">${p==18?"$18<span> an hour</span>":`<span>from</span> $${p}`}</div><p>${d}</p><ul>${t.map(([a,b])=>`<li><span>${a}</span><b>${typeof b=="number"?"$"+b:b}</b></li>`).join("")}</ul></article>`).join("");
 const gh="https://github.com/Shan-Solangi/";
 const work=[
 ["RAG","answers from your own files","Document chatbot","Reads PDF and text files, finds the right passages and remembers the conversation.","LangChain, ChromaDB, Gemini, Streamlit","Context-Aware-Chatbot-Using-RAG"],
@@ -194,7 +197,7 @@ const work=[
 ["0.84","ROC-AUC on unseen customers","Customer churn prediction","Shows which customers may leave. Includes experiment tracking, an API and automated tests.","scikit-learn, MLflow, FastAPI, Docker","End-to-End-ML-Pipeline-The-Production-Baseline-"],
 ["BERT","fine-tuned language model","News topic classifier","Sorts headlines into world, sports, business or science and technology.","PyTorch, Hugging Face, Streamlit","News-Topic-Classifier-Using-BERT-The-Deep-Learning-Anchor-"]];
 $("rows").innerHTML=work.map(([f,s,n,d,t,u])=>`<article class="row"><div class="fig">${f}<small>${s}</small></div><div><h3>${n}</h3><p>${d}</p><p class="tech">${t}</p></div><a class="go" href="${gh+u}" aria-label="View code for ${n}">View code</a></article>`).join("");
-const skills={"AI and language":["RAG chatbots","LangChain","ChromaDB","Gemini, Groq and Claude APIs","Hugging Face"],"Machine learning":["Python","PyTorch","scikit-learn","OpenCV","MLflow"],"Web apps":["React","TypeScript","Node.js and Express","FastAPI and Flask","Streamlit"],"Data and delivery":["MongoDB","SQL","Pandas","Docker","Git and GitHub Actions"]};
+const skills={"AI and language":["RAG chatbots","LangChain","ChromaDB","Gemini, Groq and Claude APIs","Hugging Face"],"Machine learning":["Python","PyTorch","scikit-learn","OpenCV","MLflow"],"Web and desktop":["React and TypeScript","Node.js and Express","FastAPI and Flask","Streamlit","Java and Swing"],"Data and delivery":["MongoDB","SQL and SQLite","Pandas","Docker","Git and GitHub Actions"]};
 $("sk").innerHTML=Object.entries(skills).map(([k,v])=>`<dl><dt>${k}</dt>${v.map(x=>`<dd>${x}</dd>`).join("")}</dl>`).join("");
 
 /* Demo: scores each passage by shared words and shows the best match. */
